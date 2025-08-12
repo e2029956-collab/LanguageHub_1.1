@@ -1,0 +1,2555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Everyday Heroes Interactive Workbook</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a237e;
+            --secondary: #7c4dff;
+            --accent: #ff4081;
+            --light: #f5f5f5;
+            --dark: #263238;
+            --success: #4caf50;
+            --warning: #ffc107;
+            --danger: #f44336;
+            --info: #03a9f4;
+            --hero-gradient: linear-gradient(135deg, #1a237e, #7c4dff);
+            --accent-gradient: linear-gradient(135deg, #ff4081, #ff6e40);
+            --success-gradient: linear-gradient(135deg, #4caf50, #8bc34a);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: var(--hero-gradient);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            border-radius: 0 0 30px 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            animation: pulse 15s infinite linear;
+        }
+        
+        @keyframes pulse {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            font-weight: 300;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            opacity: 0.9;
+        }
+        
+        .progress-container {
+            width: 100%;
+            max-width: 700px;
+            height: 20px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 15px;
+            margin: 35px auto;
+            overflow: hidden;
+            position: relative;
+            z-index: 2;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--accent-gradient);
+            border-radius: 15px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 10px rgba(255,64,129,0.4);
+        }
+        
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 30px 0;
+            border-bottom: 3px solid rgba(0,0,0,0.1);
+            gap: 5px;
+        }
+        
+        .tab {
+            padding: 18px 28px;
+            cursor: pointer;
+            background: white;
+            border: none;
+            border-radius: 15px 15px 0 0;
+            font-weight: 600;
+            color: var(--dark);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tab::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(124,77,255,0.1), rgba(255,64,129,0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .tab:hover::before {
+            opacity: 1;
+        }
+        
+        .tab:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+        }
+        
+        .tab.active {
+            background: var(--hero-gradient);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(26,35,126,0.3);
+        }
+        
+        .tab.active::before {
+            opacity: 0;
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .exercise {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 35px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border-left: 6px solid var(--secondary);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .exercise:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+        }
+        
+        .exercise-title {
+            display: flex;
+            align-items: center;
+            font-family: 'Merriweather', serif;
+            color: var(--primary);
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .exercise-title i {
+            margin-right: 15px;
+            color: var(--secondary);
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .instruction {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 25px;
+            padding-left: 20px;
+            border-left: 4px solid var(--accent);
+            font-size: 1.1rem;
+        }
+        
+        .matching-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .matching-column {
+            flex: 1;
+            min-width: 280px;
+        }
+        
+        .matching-item {
+            padding: 18px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 12px;
+            cursor: move;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            font-weight: 500;
+        }
+        
+        .matching-item:hover {
+            background: linear-gradient(135deg, rgba(124,77,255,0.1), rgba(255,64,129,0.1));
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+        
+        .drop-zone {
+            padding: 18px;
+            margin-bottom: 15px;
+            min-height: 80px;
+            background: linear-gradient(135deg, rgba(124,77,255,0.05), rgba(255,64,129,0.05));
+            border: 2px dashed var(--secondary);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+            color: #666;
+        }
+        
+        .drop-zone.drag-over {
+            background: linear-gradient(135deg, rgba(124,77,255,0.2), rgba(255,64,129,0.2));
+            border-color: var(--accent);
+        }
+        
+        .drop-zone.filled {
+            background: linear-gradient(135deg, rgba(76,175,80,0.15), rgba(139,195,74,0.15));
+            border-color: var(--success);
+            border-style: solid;
+            color: var(--success);
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            font-size: 1.1rem;
+            margin: 15px 8px;
+            box-shadow: 0 4px 15px rgba(124,77,255,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .btn:hover::before {
+            opacity: 1;
+        }
+        
+        .btn:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(26,35,126,0.4);
+        }
+        
+        .btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .btn i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .btn-success {
+            background: var(--success-gradient);
+            box-shadow: 0 4px 15px rgba(76,175,80,0.3);
+        }
+        
+        .btn-success:hover {
+            background: linear-gradient(135deg, #388e3c, #689f38);
+            box-shadow: 0 8px 25px rgba(56,142,60,0.4);
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+            box-shadow: 0 4px 15px rgba(244,67,54,0.3);
+        }
+        
+        .btn-danger:hover {
+            background: #d32f2f;
+            box-shadow: 0 8px 25px rgba(211,47,47,0.4);
+        }
+        
+        .btn-info {
+            background: var(--info);
+            box-shadow: 0 4px 15px rgba(3,169,244,0.3);
+        }
+        
+        .btn-info:hover {
+            background: #0288d1;
+            box-shadow: 0 8px 25px rgba(2,136,209,0.4);
+        }
+        
+        .text-input {
+            width: 100%;
+            padding: 18px;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+            background: #fafafa;
+        }
+        
+        .text-input:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 4px rgba(124,77,255,0.2);
+            background: white;
+        }
+        
+        .text-input.correct {
+            border-color: var(--success);
+            background-color: rgba(76, 175, 80, 0.1);
+        }
+        
+        .text-input.incorrect {
+            border-color: var(--danger);
+            background-color: rgba(244, 67, 54, 0.1);
+        }
+        
+        .flashcard {
+            width: 100%;
+            max-width: 450px;
+            height: 280px;
+            margin: 40px auto;
+            perspective: 1200px;
+        }
+        
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+        
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        
+        .flashcard-front {
+            background: var(--hero-gradient);
+            color: white;
+        }
+        
+        .flashcard-back {
+            background: white;
+            color: var(--primary);
+            border: 1px solid var(--light);
+            transform: rotateY(180deg);
+        }
+        
+        .memory-game {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 20px;
+            max-width: 850px;
+            margin: 40px auto;
+        }
+        
+        .memory-card {
+            height: 130px;
+            position: relative;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transform: scale(1);
+            transition: transform 0.6s;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .memory-card.flip {
+            transform: rotateY(180deg);
+        }
+        
+        .memory-card:active {
+            transform: scale(0.95);
+        }
+        
+        .memory-front, .memory-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            padding: 18px;
+            border-radius: 15px;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .memory-front {
+            background: var(--hero-gradient);
+            color: white;
+            font-size: 2rem;
+        }
+        
+        .memory-back {
+            background: white;
+            color: var(--primary);
+            border: 1px solid var(--light);
+            transform: rotateY(180deg);
+            text-align: center;
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+        
+        .memory-card.matched .memory-back {
+            background: linear-gradient(135deg, rgba(76,175,80,0.1), rgba(139,195,74,0.1));
+            border-color: var(--success);
+            color: var(--success);
+        }
+        
+        .feedback {
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 12px;
+            display: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        
+        .feedback.success {
+            background: linear-gradient(135deg, rgba(76,175,80,0.1), rgba(139,195,74,0.1));
+            border-left: 5px solid var(--success);
+            color: #2e7d32;
+        }
+        
+        .feedback.error {
+            background: linear-gradient(135deg, rgba(244,67,54,0.1), rgba(255,87,34,0.1));
+            border-left: 5px solid var(--danger);
+            color: #c62828;
+        }
+        
+        .canvas-container {
+            border: 3px dashed var(--secondary);
+            border-radius: 15px;
+            margin: 25px 0;
+            position: relative;
+            background: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+        
+        #drawingCanvas, #emblemCanvas {
+            display: block;
+            cursor: crosshair;
+            border-radius: 12px;
+        }
+        
+        .canvas-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 0 0 15px 15px;
+            justify-content: center;
+        }
+        
+        .tool-btn {
+            width: 50px;
+            height: 50px;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            font-size: 1.3rem;
+            color: var(--secondary);
+        }
+        
+        .tool-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+        
+        .tool-btn.active {
+            background: var(--secondary);
+            color: white;
+            box-shadow: 0 6px 15px rgba(124,77,255,0.4);
+        }
+        
+        .color-picker {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 3px solid white;
+            cursor: pointer;
+            margin: 0 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        .audio-recorder {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 25px 0;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+        
+        .record-btn {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--danger);
+            color: white;
+            border: none;
+            font-size: 2.5rem;
+            cursor: pointer;
+            margin: 25px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(244,67,54,0.4);
+        }
+        
+        .record-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .record-btn.recording {
+            background: var(--warning);
+            animation: pulse 1.5s infinite;
+        }
+        
+        .audio-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 25px;
+        }
+        
+        .audio-timer {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 20px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            padding: 10px 18px;
+            background: var(--secondary);
+            color: white;
+            border-radius: 25px;
+            margin: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(124,77,255,0.3);
+        }
+        
+        .hero-badge.gold {
+            background: linear-gradient(135deg, #FFD700, #FFA000);
+            box-shadow: 0 4px 10px rgba(255,215,0,0.4);
+        }
+        
+        .hero-badge.silver {
+            background: linear-gradient(135deg, #E0E0E0, #9E9E9E);
+            box-shadow: 0 4px 10px rgba(158,158,158,0.4);
+        }
+        
+        .hero-badge.bronze {
+            background: linear-gradient(135deg, #CD7F32, #8D6E63);
+            box-shadow: 0 4px 10px rgba(141,110,99,0.4);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            padding: 18px 28px;
+            border-radius: 15px;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transform: translateX(150%);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.success {
+            background: var(--success-gradient);
+        }
+        
+        .notification.error {
+            background: var(--danger);
+        }
+        
+        .notification.info {
+            background: var(--info);
+        }
+        
+        footer {
+            background: var(--hero-gradient);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            border-radius: 30px 30px 0 0;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.1);
+        }
+        
+        footer p {
+            margin: 10px 0;
+            font-size: 1.1rem;
+        }
+        
+        .signature {
+            font-family: 'Merriweather', serif;
+            font-style: italic;
+            font-size: 1.2rem;
+            margin-top: 15px;
+            opacity: 0.9;
+        }
+        
+        /* Reading section styles */
+        .reading-text {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 35px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border-left: 6px solid var(--accent);
+            line-height: 1.9;
+            font-size: 1.1rem;
+        }
+        
+        .reading-text h3 {
+            color: var(--primary);
+            margin-bottom: 25px;
+            font-family: 'Merriweather', serif;
+            font-size: 2rem;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .reading-text p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        
+        .reading-text p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .reading-questions {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 35px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+        
+        .reading-questions h4 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-family: 'Merriweather', serif;
+            font-size: 1.6rem;
+        }
+        
+        .word-search {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 6px;
+            max-width: 600px;
+            margin: 25px auto;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .word-search-cell {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        
+        .word-search-cell:hover {
+            background: linear-gradient(135deg, rgba(124,77,255,0.2), rgba(255,64,129,0.2));
+            transform: scale(1.05);
+        }
+        
+        .word-search-cell.selected {
+            background: var(--secondary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(124,77,255,0.4);
+        }
+        
+        .word-search-cell.found {
+            background: var(--success-gradient);
+            color: white;
+            box-shadow: 0 4px 12px rgba(76,175,80,0.4);
+        }
+        
+        .word-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+        
+        .word-item {
+            padding: 10px 18px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 25px;
+            font-weight: 600;
+            color: var(--primary);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .word-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+        }
+        
+        .word-item.found {
+            background: var(--success-gradient);
+            color: white;
+            text-decoration: line-through;
+        }
+        
+        .emblem-examples {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .emblem-example {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        
+        .emblem-example:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+            background: linear-gradient(135deg, rgba(124,77,255,0.1), rgba(255,64,129,0.1));
+        }
+        
+        .emblem-example i {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+        
+        .emblem-example p {
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--primary);
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .option {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            font-weight: 500;
+        }
+        
+        .option:hover {
+            background: linear-gradient(135deg, rgba(124,77,255,0.1), rgba(255,64,129,0.1));
+            border-color: var(--secondary);
+        }
+        
+        .option.selected {
+            background: linear-gradient(135deg, rgba(124,77,255,0.2), rgba(255,64,129,0.2));
+            border-color: var(--secondary);
+            color: var(--primary);
+        }
+        
+        .option.correct {
+            background: linear-gradient(135deg, rgba(76,175,80,0.2), rgba(139,195,74,0.2));
+            border-color: var(--success);
+            color: var(--success);
+        }
+        
+        .option.incorrect {
+            background: linear-gradient(135deg, rgba(244,67,54,0.2), rgba(255,87,34,0.2));
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+        
+        .correct-answers {
+            margin-top: 20px;
+            padding: 15px;
+            background: linear-gradient(135deg, rgba(3,169,244,0.1), rgba(0,188,212,0.1));
+            border-radius: 10px;
+            border-left: 4px solid var(--info);
+            display: none;
+        }
+        
+        .correct-answers h4 {
+            color: var(--info);
+            margin-bottom: 10px;
+        }
+        
+        .correct-answers p {
+            margin-bottom: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .tabs {
+                justify-content: center;
+            }
+            
+            .tab {
+                flex: 1 1 calc(50% - 5px);
+                text-align: center;
+                padding: 15px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .matching-container {
+                flex-direction: column;
+            }
+            
+            .memory-game {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            }
+            
+            .word-search {
+                grid-template-columns: repeat(10, 1fr);
+            }
+            
+            .word-search-cell {
+                width: 30px;
+                height: 30px;
+                font-size: 0.9rem;
+            }
+            
+            .emblem-examples {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Everyday Heroes Workbook</h1>
+            <p class="subtitle">Explore the vocabulary of heroism, emotions, and character traits through interactive activities</p>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar">0%</div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="tabs">
+            <div class="tab active" data-tab="vocabulary">
+                <i class="fas fa-book"></i> Vocabulary
+            </div>
+            <div class="tab" data-tab="reading">
+                <i class="fas fa-book-open"></i> Reading
+            </div>
+            <div class="tab" data-tab="grammar">
+                <i class="fas fa-spell-check"></i> Grammar
+            </div>
+            <div class="tab" data-tab="speaking">
+                <i class="fas fa-comments"></i> Speaking
+            </div>
+            <div class="tab" data-tab="critical">
+                <i class="fas fa-brain"></i> Critical Thinking
+            </div>
+            <div class="tab" data-tab="interactive">
+                <i class="fas fa-gamepad"></i> Interactive
+            </div>
+        </div>
+        
+        <!-- VOCABULARY TAB -->
+        <div class="tab-content active" id="vocabulary">
+            <div class="exercise">
+                <h3 class="exercise-title"><i class="fas fa-heart"></i> Feelings & Emotions</h3>
+                <p class="instruction">Match the emotion words with their definitions.</p>
+                <div class="matching-container">
+                    <div class="matching-column">
+                        <div class="matching-item" draggable="true" data-id="awkward">awkward</div>
+                        <div class="matching-item" draggable="true" data-id="devastated">devastated</div>
+                        <div class="matching-item" draggable="true" data-id="disgusted">disgusted</div>
+                        <div class="matching-item" draggable="true" data-id="frustrated">frustrated</div>
+                        <div class="matching-item" draggable="true" data-id="furious">furious</div>
+                        <div class="matching-item" draggable="true" data-id="horrified">horrified</div>
+                    </div>
+                    <div class="matching-column">
+                        <div class="drop-zone" data-id="awkward">Not comfortable, relaxed, or confident</div>
+                        <div class="drop-zone" data-id="devastated">Feeling very shocked and upset</div>
+                        <div class="drop-zone" data-id="disgusted">Feeling angry and upset about something you disapprove of</div>
+                        <div class="drop-zone" data-id="frustrated">Annoyed and impatient because you can't achieve something</div>
+                        <div class="drop-zone" data-id="furious">Extremely angry</div>
+                        <div class="drop-zone" data-id="horrified">Very shocked or frightened</div>
+                    </div>
+                </div>
+                <button class="btn" id="checkFeelingsMatch"><i class="fas fa-check"></i> Check Answers</button>
+                <div class="feedback" id="feelingsMatchFeedback"></div>
+            </div>
+            
+            <div class="exercise">
+                <h3 class="exercise-title"><i class="fas fa-user"></i> Personality Adjectives</h3>
+                <p class="instruction">Match the personality traits with their definitions.</p>
+                <div class="matching-container">
+                    <div class="matching-column">
+                        <div class="matching-item" draggable="true" data-id="ambitious">ambitious</div>
+                        <div class="matching-item" draggable="true" data-id="arrogant">arrogant</div>
+                        <div class="matching-item" draggable="true" data-id="determined">determined</div>
+                        <div class="matching-item" draggable="true" data-id="down-to-earth">down-to-earth</div>
+                        <div class="matching-item" draggable="true" data-id="easy-going">easy-going</div>
+                        <div class="matching-item" draggable="true" data-id="flexible">flexible</div>
+                    </div>
+                    <div class="matching-column">
+                        <div class="drop-zone" data-id="ambitious">Wanting to be successful, rich, famous, etc.</div>
+                        <div class="drop-zone" data-id="arrogant">Thinking you are better or more important than others</div>
+                        <div class="drop-zone" data-id="determined">Not willing to let anything prevent you from doing what you've decided</div>
+                        <div class="drop-zone" data-id="down-to-earth">Practical and sensible</div>
+                        <div class="drop-zone" data-id="easy-going">Relaxed, calm, and not easily upset</div>
+                        <div class="drop-zone" data-id="flexible">Able to make changes or deal with changing situations</div>
+                    </div>
+                </div>
+                <button class="btn" id="checkPersonalityMatch"><i class="fas fa-check"></i> Check Answers</button>
+                <div class="feedback" id="personalityMatchFeedback"></div>
+            </div>
+            
+            <div class="exercise">
+                <h3 class="exercise-title"><i class="fas fa-pencil-alt"></i> Create Your Sentences</h3>
+                <p class="instruction">Use the following words in your own sentences about heroes.</p>
+                <div class="question">
+                    <p>1. <strong>devastated</strong></p>
+                    <textarea class="text-input" id="sentence1" placeholder="Write your sentence here..." rows="3"></textarea>
+                    <button class="btn" id="checkSentence1"><i class="fas fa-check"></i> Check</button>
+                    <div class="feedback" id="sentence1Feedback"></div>
+                </div>
+                <div class="question">
+                    <p>2. <strong>determined</strong></p>
+                    <textarea class="text-input" id="sentence2" placeholder="Write your sentence here..." rows="3"></textarea>
+                    <button class="btn" id="checkSentence2"><i class="fas fa-check"></i> Check</button>
+                    <div class="feedback" id="sentence2Feedback"></div>
+                </div>
+                <div class="question">
+                    <p>3. <strong>overwhelmed</strong></p>
+                    <textarea class="text-input" id="sentence3" placeholder="Write your sentence here..." rows="3"></textarea>
+                    <button class="btn" id="checkSentence3"><i class="fas fa-check"></i> Check</button>
+                    <div class="feedback" id="sentence3Feedback"></div>
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <h3 class="exercise-title"><i class="fas fa-palette"></i> Design a Hero Emblem</h3>
+                <p class="instruction">Create an emblem for a hero who embodies these qualities: <span class="hero-badge">determined</span> <span class="hero-badge">compassionate</span> <span class="hero-badge">brave</span></p>
+                
+                <div class="emblem-examples">
+                    <div class="emblem-example">
+                        <i class="fas fa-shield-alt"></i>
+                        <p>Shield & Sword</p>
+                    </div>
+                    <div class="emblem-example">
+                        <i class="fas fa-heart"></i>
+                        <p>Heart & Hands</p>
+                    </div>
+                    <div class="emblem-example">
+                        <i class="fas fa-mountain"></i>
+                        <p>Mountain Peak</p>
+                    </div>
+                    <div class="emblem-example">
+                        <i class="fas fa-dove"></i>
+                        <p>Peace Dove</p>
+                    </div>
+                    <div class="emblem-example">
+                        <i class="fas fa-fire"></i>
+                        <p>Eternal Flame</p>
+                    </div>
+                    <div class="emblem-example">
+                        <i class="fas fa-fist-raised"></i>
+                        <p>Strength</p>
+                    </div>
+                </div>
+                
+                <div class="canvas-container">
+                    <canvas id="emblemCanvas" width="800" height="400"></canvas>
+                    <div class="canvas-tools">
+                        <button class="tool-btn active" id="pencilTool"><i class="fas fa-pencil-alt"></i></button>
+                        <button class="tool-btn" id="eraserTool"><i class="fas fa-eraser"></i></button>
+                        <input type="color" class="color-picker" id="colorPicker" value="#1a237e">
+                        <button class="tool-btn" id="clearCanvas"><i class="fas fa-trash"></i></button>
+                        <button class="btn btn-success" id="saveEmblem"><i class="fas fa-save"></i> Save</button>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <p><strong>Explain your emblem:</strong> What symbols did you use and what do they represent?</p>
+                    <textarea class="text-input" id="emblemExplanation" placeholder="Explain your emblem design..." rows="4"></textarea>
+                    <button class="btn" id="checkExplanation"><i class="fas fa-check"></i> Check</button>
+                    <div class="feedback" id="explanationFeedback"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- READING TAB -->
+        <div class="tab-content" id="reading">
+            <div class="exercise">
+                <h3 class="exercise-title"><i class="fas fa-book-open"></i> The Unseen Hero</h3>
+                
+                <div class="reading-text">
+                    <h3>The Unseen Hero</h3>
+                    <p>In the bustling city of Silverwood, where towering skyscrapers kissed the clouds and the streets were always alive with the rhythm of urban life, there lived a woman named Elena Martinez. To the outside world, Elena was just an ordinary librarian, spending her days among the quiet aisles of books and helping patrons find the perfect read. But those who knew her well understood that Elena was anything but ordinary.</p>
+                    
+                    <p>Elena had a remarkable ability to sense when someone was struggling, even if they never spoke a word about their problems. She had a compassionate nature that drew people to her, and a determined spirit that refused to give up on anyone. One winter, when the city was hit by an unexpected snowstorm that left many families without power or adequate heating, Elena became devastated by the suffering she saw around her.</p>
+                    
+                    <p>Without hesitation, Elena transformed the library into a shelter for those in need. She organized volunteers, collected donations of warm clothing and food, and worked tirelessly to ensure everyone had a warm place to sleep. Her efforts were not fueled by a desire for recognition; in fact, she was horrified when a local newspaper wanted to write a story about her. "I'm just doing what anyone would do," she insisted, feeling overwhelmed by the attention.</p>
+                    
+                    <p>What made Elena a true hero was not just her brave actions during the crisis, but her consistent dedication to helping others every single day. She created a mentoring program for at-risk youth, started a book club for the elderly who felt isolated, and even learned sign language to better assist deaf patrons. When asked about her motivations, Elena would simply say, "We all have the capacity to make a difference, no matter how small our actions may seem."</p>
+                    
+                    <p>Elena Martinez remained humble about her impact on the community. "I'm not a hero," she would say with a frustrated sigh when people praised her. "I just see a need and try to fill it." But for the countless lives she touched and the community she strengthened, Elena would always be remembered as the unseen hero who taught Silverwood the true meaning of compassion and selflessness.</p>
+                </div>
+                
+                <div class="reading-questions">
+                    <h4>Comprehension Questions</h4>
+                    <div class="question">
+                        <p>1. What was Elena's profession?</p>
+                        <input type="text" class="text-input" id="q1" placeholder="Your answer...">
+                    </div>
+                    <div class="question">
+                        <p>2. How did Elena help during the snowstorm?</p>
+                        <input type="text" class="text-input" id="q2" placeholder="Your answer...">
+                    </div>
+                    <div class="question">
+                        <p>3. Why didn't Elena want recognition for her actions?</p>
+                        <input type="text" class="text-input" id="q3" placeholder="Your answer...">
+                    </div>
+                    <button class="btn" id="checkReading"><i class="fas fa-check"></i> Check Answers</button>
+                    <div class="feedback" id="readingFeedback"></div>
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <h3 class="exercise-title"><i class="fas fa-spell-check"></i> Vocabulary in Context</h3>
+                <p class="instruction">Complete the sentences with words from the text.</p>
+                <div class="question">
+                    <p>1. Elena was __________ when she saw people suffering during the snowstorm.</p>
+                    <input type="text" class="text-input" id="vocab1" placeholder="Word from text">
+                </div>
+                <div class="question">
+                    <p>2. She had a __________ nature that drew people to her.</p>
+                    <input type="text" class="text-input" id="vocab2" placeholder="Word from text">
+                </div>
+                <div class="question">
+                    <p>3. Elena felt __________ by the attention from the newspaper.</p>
+                    <input type="text" class="text-input" id="vocab3" placeholder="Word from text">
+                </div>
+                <button class="btn" id="checkVocabInContext"><i class="fas fa-check"></i> Check Answers</button>
+                <div class="feedback" id="vocabContextFeedback"></div>
+            </div>
+            
+            <div class="exercise">
+                <h3 class="exercise-title"><i class="fas fa-link"></i> Sentence Matching</h3>
+                <p class="instruction">Match the sentence beginnings with their endings.</p>
+                <div class="matching-container">
+                    <div class="matching-column">
+                        <div class="matching-item" draggable="true" data-id="s1">Elena worked as...</div>
+                        <div class="matching-item" draggable="true" data-id="s2">During the snowstorm, she...</div>
+                        <div class="matching-item" draggable="true" data-id="s3">She felt overwhelmed by...</div>
+                        <div class="matching-item" draggable="true" data-id="s4">Elena started a...</div>
+                        <div class="matching-item" draggable="true" data-id="s5">She learned sign language to...</div>
+                    </div>
+                    <div class="matching-column">
+                        <div class="drop-zone" data-id="s1">a librarian in Silverwood.</div>
+                        <div class="drop-zone" data-id="s2">transformed the library into a shelter.</div>
+                        <div class="drop-zone" data-id="s3">the attention from the newspaper.</div>
+                        <div class="drop-zone" data-id="s4">mentoring program for at-risk youth.</div>
+                        <div class="drop-zone" data-id="s5">better assist deaf patrons.</div>
+                    </div>
+                </div>
+                <button class="btn" id="checkSentenceMatching"><i class="fas fa-check"></i> Check Answers</button>
+                <div class="feedback" id="sentenceMatchingFeedback"></div>
+            </div>
+        </div>
+        
+        <!-- GRAMMAR TAB -->
+        <div class="tab-content" id="grammar">
+            <div class="exercise">
+                <h3 class="exercise-title"><i class="fas fa-exchange-alt"></i> Modal Verbs of Deduction</h3>
+                <p class="instruction">Choose the correct modal verb to complete the sentences about heroes.</p>
+                <div class="question">
+                    <p>1. The firefighter _____ (must/can't/might) have been brave to enter the burning building.</p>
+                    <div class="options">
+                        <div class="option" data-answer="correct">must</div>
+                        <div class="option" data-answer="wrong">can't</div>
+                        <div class="option" data-answer="wrong">might</div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>2. She _____ (must/can't/might) have been scared during the rescue operation.</p>
+                    <div class="options">
+                        <div class="option" data-answer="correct">might</div>
+                        <div class="option" data-answer="wrong">must</div>
+                        <div class="option" data-answer="wrong">can't</div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>3. They _____ (must/can't/might) have known each other before the accident.</p>
+                    <div class="options">
+                        <div class="option" data-answer="correct">can't</div>
+                        <div class="option" data-answer="wrong">must</div>
+                        <div class="option" data-answer="wrong">might</div>
+                    </div>
+                </div>
+                <button class="btn" id="checkModals"><i class="fas fa-check"></i> Check Answers</button>
+                <div class="feedback" id="modalsFeedback"></div>
+                <div class="correct-answers" id="modalsCorrectAnswers">
+                    <h4>Correct Answers:</h4>
+                    <p>1. must have been brave</p>
+                    <p>2. might have been scared</p>
+                    <p>3. can't have known each other</p>
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <h3 class="exercise-title"><i class="fas fa-quote-right"></i> Reported Speech</h3>
+                <p class="instruction">Change the following direct speech into reported speech.</p>
+                <div class="question">
+                    <p>1. Elena said, "I will help anyone in need."</p>
+                    <textarea class="text-input" id="reported1" placeholder="Write the reported speech here..." rows="2"></textarea>
+                    <button class="btn" id="checkReported1"><i class="fas fa-check"></i> Check</button>
+                    <div class="feedback" id="reported1Feedback"></div>
+                </div>
+                <div class="question">
+                    <p>2. She asked, "Why did you risk your life?"</p>
+                    <textarea class="text-input" id="reported2" placeholder="Write the reported speech here..." rows="2"></textarea>
+                    <button class="btn" id="checkReported2"><i class="fas fa-check"></i> Check</button>
+                    <div class="feedback" id="reported2Feedback"></div>
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <h3 class="exercise-title"><i class="fas fa-question"></i> Forming Questions</h3>
+                <p class="instruction">Form questions for the answers given. Each answer has only one correct question.</p>
+                <div class="question">
+                    <p><strong>Answer:</strong> Elena transformed the library into a shelter during the snowstorm.</p>
+                    <p><strong>Question:</strong> <input type="text" class="text-input" id="question1" placeholder="Your question..." data-answer="What did Elena do during the snowstorm?"></p>
+                </div>
+                <div class="question">
+                    <p><strong>Answer:</strong> She felt overwhelmed by the attention from the newspaper.</p>
+                    <p><strong>Question:</strong> <input type="text" class="text-input" id="question2" placeholder="Your question..." data-answer="How did Elena feel about the attention?"></p>
+                </div>
+                <div class="question">
+                    <p><strong>Answer:</strong> Elena learned sign language to better assist deaf patrons.</p>
+                    <p><strong>Question:</strong> <input type="text" class="text-input" id="question3" placeholder="Your question..." data-answer="Why did Elena learn sign language?"></p>
+                </div>
+                <button class="btn" id="checkQuestions"><i class="fas fa-check"></i> Check Answers</button>
+                <div class="feedback" id="questionsFeedback"></div>
+                <div class="correct-answers" id="questionsCorrectAnswers">
+                    <h4>Correct Answers:</h4>
+                    <p>1. What did Elena do during the snowstorm?</p>
+                    <p>2. How did Elena feel about the attention?</p>
+                    <p>3. Why did Elena learn sign language?</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SPEAKING TAB -->
+        <div class="tab-content" id="speaking">
+            <div class="exercise">
+                <h3 class="exercise-title"><i class="fas fa-microphone"></i> Hero Interview Recording</h3>
+                <p class="instruction">Record a short interview (1-2 minutes) where you play the role of a journalist interviewing Elena Martinez. Use at least 5 vocabulary words from this workbook.</p>
+                <div class="audio-recorder">
+                    <div class="audio-timer" id="audioTimer">00:00</div>
+                    <button class="record-btn" id="recordBtn">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                    <div class="audio-controls">
+                        <button class="btn btn-info" id="playBtn" disabled><i class="fas fa-play"></i> Play</button>
+                        <button class="btn btn-danger" id="deleteBtn" disabled><i class="fas fa-trash"></i> Delete</button>
+                        <button class="btn btn-success" id="saveBtn" disabled><i class="fas fa-download"></i> Download</button>
+                    </div>
+                </div>
+                <div class="feedback" id="audioFeedback"></div>
+            </div>
+            
+            <div class="exercise">
+                <h3 class="exercise-title"><i class="fas fa-user-circle"></i> Describe a Hero</h3>
+                <p class="instruction">Describe Elena Martinez using at least 5 personality adjectives from this workbook.</p>
+                <textarea class="text-input" id="heroDescription" placeholder="Describe Elena Martinez here..." rows="6"></textarea>
+                <button class="btn" id="checkDescription"><i class="fas fa-check"></i> Check</button>
+                <div class="feedback" id="descriptionFeedback"></div>
+            </div>
+        </div>
+        
+        <!-- CRITICAL THINKING TAB -->
+        <div class="tab-content" id="critical">
+            <div class="exercise">
+                <h3 class="exercise-title"><i class="fas fa-brain"></i> What Makes a Hero?</h3>
+                <p class="instruction">Reflect on what qualities you believe make someone a hero. Use vocabulary from this workbook.</p>
+                <textarea class="text-input" id="heroReflection" placeholder="Share your thoughts..." rows="8"></textarea>
+                <button class="btn" id="checkReflection"><i class="fas fa-check"></i> Check</button>
+                <div class="feedback" id="reflectionFeedback"></div>
+            </div>
+            
+            <div class="exercise">
+                <h3 class="exercise-title"><i class="fas fa-balance-scale"></i> Hero Dilemma</h3>
+                <p class="instruction">Read the situation below and decide what you would do. Explain your reasoning.</p>
+                <div style="background: linear-gradient(135deg, #f8f9fa, #e9ecef); padding: 25px; border-radius: 15px; margin: 25px 0; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+                    <p><strong>Situation:</strong> You see someone being bullied at school. You could intervene, but you're afraid of becoming a target yourself. You could also report it to a teacher, but the bully might find out and retaliate. What would you do and why?</p>
+                </div>
+                <textarea class="text-input" id="heroDilemma" placeholder="Explain your decision..." rows="6"></textarea>
+                <button class="btn" id="checkDilemma"><i class="fas fa-check"></i> Check</button>
+                <div class="feedback" id="dilemmaFeedback"></div>
+            </div>
+        </div>
+        
+        <!-- INTERACTIVE TAB -->
+        <div class="tab-content" id="interactive">
+            <div class="exercise">
+                <h3 class="exercise-title"><i class="fas fa-layer-group"></i> Vocabulary Flashcards</h3>
+                <p class="instruction">Click on the cards to flip them and learn the vocabulary.</p>
+                <div class="flashcard" id="vocabFlashcard">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <h3>devastated</h3>
+                        </div>
+                        <div class="flashcard-back">
+                            <p>Feeling very shocked and upset. Example: Elena was devastated to see people suffering during the snowstorm.</p>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 25px;">
+                    <button class="btn" id="prevCard"><i class="fas fa-arrow-left"></i> Previous</button>
+                    <button class="btn" id="nextCard">Next <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <h3 class="exercise-title"><i class="fas fa-gamepad"></i> Memory Game</h3>
+                <p class="instruction">Match the words with their definitions by flipping the cards.</p>
+                <div class="memory-game" id="memoryGame">
+                    <div class="memory-card" data-word="ambitious">
+                        <div class="memory-front">?</div>
+                        <div class="memory-back">ambitious</div>
+                    </div>
+                    <div class="memory-card" data-word="ambitious">
+                        <div class="memory-front">?</div>
+                        <div class="memory-back">Wanting to be successful</div>
+                    </div>
+                    <div class="memory-card" data-word="frustrated">
+                        <div class="memory-front">?</div>
+                        <div class="memory-back">frustrated</div>
+                    </div>
+                    <div class="memory-card" data-word="frustrated">
+                        <div class="memory-front">?</div>
+                        <div class="memory-back">Annoyed and impatient</div>
+                    </div>
+                    <div class="memory-card" data-word="horrified">
+                        <div class="memory-front">?</div>
+                        <div class="memory-back">horrified</div>
+                    </div>
+                    <div class="memory-card" data-word="horrified">
+                        <div class="memory-front">?</div>
+                        <div class="memory-back">Very shocked or frightened</div>
+                    </div>
+                    <div class="memory-card" data-word="overwhelmed">
+                        <div class="memory-front">?</div>
+                        <div class="memory-back">overwhelmed</div>
+                    </div>
+                    <div class="memory-card" data-word="overwhelmed">
+                        <div class="memory-front">?</div>
+                        <div class="memory-back">Unable to cope with everything</div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 25px;">
+                    <button class="btn" id="resetMemory"><i class="fas fa-redo"></i> Reset Game</button>
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <h3 class="exercise-title"><i class="fas fa-search"></i> Hero Word Search</h3>
+                <p class="instruction">Find all the hero-related words in the grid below.</p>
+                
+                <div class="word-search" id="wordSearch">
+                    <!-- Grid will be generated by JavaScript -->
+                </div>
+                
+                <div class="word-list" id="wordList">
+                    <!-- Words to find will be generated by JavaScript -->
+                </div>
+                
+                <div style="text-align: center; margin-top: 25px;">
+                    <button class="btn" id="resetWordSearch"><i class="fas fa-redo"></i> Reset</button>
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <h3 class="exercise-title"><i class="fas fa-th-large"></i> Word Classification</h3>
+                <p class="instruction">Drag the words to the correct category.</p>
+                
+                <div class="matching-container">
+                    <div class="matching-column">
+                        <h4>Emotions</h4>
+                        <div class="drop-zone" data-category="emotions"></div>
+                    </div>
+                    <div class="matching-column">
+                        <h4>Personality Traits</h4>
+                        <div class="drop-zone" data-category="traits"></div>
+                    </div>
+                    <div class="matching-column">
+                        <h4>Heroic Actions</h4>
+                        <div class="drop-zone" data-category="actions"></div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 25px;">
+                    <div class="matching-item" draggable="true" data-category="emotions">devastated</div>
+                    <div class="matching-item" draggable="true" data-category="emotions">horrified</div>
+                    <div class="matching-item" draggable="true" data-category="emotions">overwhelmed</div>
+                    <div class="matching-item" draggable="true" data-category="traits">determined</div>
+                    <div class="matching-item" draggable="true" data-category="traits">compassionate</div>
+                    <div class="matching-item" draggable="true" data-category="traits">brave</div>
+                    <div class="matching-item" draggable="true" data-category="actions">rescue</div>
+                    <div class="matching-item" draggable="true" data-category="actions">protect</div>
+                    <div class="matching-item" draggable="true" data-category="actions">sacrifice</div>
+                </div>
+                
+                <button class="btn" id="checkClassification"><i class="fas fa-check"></i> Check Answers</button>
+                <div class="feedback" id="classificationFeedback"></div>
+            </div>
+            
+            <div class="exercise">
+                <h3 class="exercise-title"><i class="fas fa-trophy"></i> Hero Badges</h3>
+                <p class="instruction">Earn badges by completing activities in this workbook.</p>
+                <div style="text-align: center; padding: 25px;">
+                    <div class="hero-badge gold" title="Complete all vocabulary exercises">
+                        <i class="fas fa-book"></i> Vocabulary Master
+                    </div>
+                    <div class="hero-badge silver" title="Complete all grammar exercises">
+                        <i class="fas fa-spell-check"></i> Grammar Guru
+                    </div>
+                    <div class="hero-badge bronze" title="Record a hero interview">
+                        <i class="fas fa-microphone"></i> Voice of Heroes
+                    </div>
+                    <div class="hero-badge" title="Complete the drawing activity">
+                        <i class="fas fa-palette"></i> Creative Hero
+                    </div>
+                    <div class="hero-badge" title="Complete all critical thinking exercises">
+                        <i class="fas fa-brain"></i> Deep Thinker
+                    </div>
+                    <div class="hero-badge" title="Complete all reading exercises">
+                        <i class="fas fa-book-open"></i> Reading Champion
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>Everyday Heroes Interactive Workbook</p>
+            <p>Created with <i class="fas fa-heart" style="color: #ff4081;"></i> for heroes everywhere</p>
+            <p class="signature">By EV with love</p>
+            <p>2025</p>
+        </div>
+    </footer>
+    
+    <div class="notification" id="notification"></div>
+    
+    <script>
+        // Global variables
+        let currentTab = 'vocabulary';
+        let progress = 0;
+        let completedSections = {};
+        let vocabFlashcardIndex = 0;
+        let memoryCards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let canFlip = true;
+        let isDrawing = false;
+        let isRecording = false;
+        let mediaRecorder;
+        let audioChunks = [];
+        let audioBlob;
+        let audioUrl;
+        let audio;
+        let startTime;
+        let timerInterval;
+        
+        // Vocabulary flashcards data
+        const vocabFlashcards = [
+            {
+                front: "devastated",
+                back: "Feeling very shocked and upset. Example: Elena was devastated to see people suffering during the snowstorm."
+            },
+            {
+                front: "frustrated",
+                back: "Feeling annoyed and impatient because you can't achieve something. Example: I'm frustrated by our lack of progress."
+            },
+            {
+                front: "horrified",
+                back: "Very shocked or frightened. Example: Dad was horrified when he saw the prices."
+            },
+            {
+                front: "overwhelmed",
+                back: "Feeling unable to cope with all the things that need to be done. Example: I'm overwhelmed with work."
+            },
+            {
+                front: "ambitious",
+                back: "Wanting to be successful, rich, famous, etc. Example: Anna is ambitious; she wants a promotion."
+            },
+            {
+                front: "determined",
+                back: "Not willing to let anything prevent you from doing what you've decided. Example: She was determined to succeed."
+            },
+            {
+                front: "compassionate",
+                back: "Feeling or showing sympathy and concern for others. Example: Elena had a compassionate nature."
+            },
+            {
+                front: "brave",
+                back: "Willing to face and deal with danger, pain, or difficult situations. Example: The firefighter was brave."
+            }
+        ];
+        
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeTabs();
+            initializeMatching();
+            initializeDragAndDrop();
+            initializeFlashcards();
+            initializeMemoryGame();
+            initializeDrawing();
+            initializeAudioRecording();
+            initializeModals();
+            initializeAIChecking();
+            initializeReading();
+            initializeWordSearch();
+            initializeWordClassification();
+            updateProgress();
+        });
+        
+        // Tab navigation
+        function initializeTabs() {
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    switchTab(tabId);
+                });
+            });
+        }
+        
+        function switchTab(tabId) {
+            // Update active tab
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelector(`[data-tab="${tabId}"]`).classList.add('active');
+            
+            // Update active content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(tabId).classList.add('active');
+            currentTab = tabId;
+        }
+        
+        // Progress tracking
+        function updateProgress() {
+            const totalElements = document.querySelectorAll('.text-input, .option.selected').length;
+            const filledElements = document.querySelectorAll('.text-input[value!=""]:not([value=" "]), .option.selected').length;
+            
+            if (totalElements > 0) {
+                progress = Math.round((filledElements / totalElements) * 100);
+                const progressBar = document.getElementById('progressBar');
+                if (progressBar) {
+                    progressBar.style.width = `${progress}%`;
+                    progressBar.textContent = `${progress}%`;
+                }
+            }
+        }
+        
+        // Matching activities
+        function initializeMatching() {
+            // Feelings matching
+            const checkFeelingsBtn = document.getElementById('checkFeelingsMatch');
+            if (checkFeelingsBtn) {
+                checkFeelingsBtn.addEventListener('click', function() {
+                    checkMatchingAnswers('feelingsMatchFeedback', 'vocabulary', '.matching-item[data-id]', '.drop-zone[data-id]');
+                });
+            }
+            
+            // Personality matching
+            const checkPersonalityBtn = document.getElementById('checkPersonalityMatch');
+            if (checkPersonalityBtn) {
+                checkPersonalityBtn.addEventListener('click', function() {
+                    checkMatchingAnswers('personalityMatchFeedback', 'vocabulary', '.matching-item[data-id]', '.drop-zone[data-id]');
+                });
+            }
+            
+            // Sentence matching
+            const checkSentenceMatchingBtn = document.getElementById('checkSentenceMatching');
+            if (checkSentenceMatchingBtn) {
+                checkSentenceMatchingBtn.addEventListener('click', function() {
+                    checkMatchingAnswers('sentenceMatchingFeedback', 'reading', '.matching-item[data-id]', '.drop-zone[data-id]');
+                });
+            }
+        }
+        
+        function checkMatchingAnswers(feedbackId, section, itemSelector, zoneSelector) {
+            const dropZones = document.querySelectorAll(zoneSelector);
+            let correct = 0;
+            let total = dropZones.length;
+            
+            dropZones.forEach(zone => {
+                const zoneId = zone.getAttribute('data-id');
+                const matchingItem = zone.querySelector(itemSelector);
+                
+                if (matchingItem && matchingItem.getAttribute('data-id') === zoneId) {
+                    zone.classList.add('filled');
+                    correct++;
+                } else {
+                    zone.classList.remove('filled');
+                }
+            });
+            
+            const feedback = document.getElementById(feedbackId);
+            if (feedback) {
+                feedback.style.display = 'block';
+                
+                if (correct === total) {
+                    feedback.className = 'feedback success';
+                    feedback.textContent = `Excellent! You got all ${correct} matches correct.`;
+                    completedSections[feedbackId] = true;
+                    showNotification('Great job! All matches correct!', 'success');
+                } else {
+                    feedback.className = 'feedback error';
+                    feedback.textContent = `You got ${correct} out of ${total} correct. Try again!`;
+                }
+            }
+            
+            updateProgress();
+        }
+        
+        // Drag and drop functionality
+        function initializeDragAndDrop() {
+            const matchingItems = document.querySelectorAll('.matching-item');
+            const dropZones = document.querySelectorAll('.drop-zone');
+            
+            if (matchingItems.length > 0 && dropZones.length > 0) {
+                matchingItems.forEach(item => {
+                    item.addEventListener('dragstart', function(e) {
+                        this.classList.add('dragging');
+                        e.dataTransfer.setData('text/plain', this.getAttribute('data-id'));
+                    });
+                    
+                    item.addEventListener('dragend', function() {
+                        this.classList.remove('dragging');
+                    });
+                });
+                
+                dropZones.forEach(zone => {
+                    zone.addEventListener('dragover', function(e) {
+                        e.preventDefault();
+                        this.classList.add('drag-over');
+                    });
+                    
+                    zone.addEventListener('dragleave', function() {
+                        this.classList.remove('drag-over');
+                    });
+                    
+                    zone.addEventListener('drop', function(e) {
+                        e.preventDefault();
+                        this.classList.remove('drag-over');
+                        
+                        const draggedItemId = e.dataTransfer.getData('text/plain');
+                        const draggedItem = document.querySelector(`.matching-item[data-id="${draggedItemId}"]`);
+                        
+                        // Remove any existing item in this drop zone
+                        const existingItem = this.querySelector('.matching-item');
+                        if (existingItem) {
+                            // Find the parent container to return the element
+                            const container = this.closest('.matching-container');
+                            if (container) {
+                                const column = container.querySelector('.matching-column');
+                                if (column) {
+                                    column.appendChild(existingItem);
+                                }
+                            }
+                        }
+                        
+                        // Add the dragged item to this drop zone
+                        if (draggedItem) {
+                            this.appendChild(draggedItem);
+                        }
+                    });
+                });
+            }
+        }
+        
+        // Flashcards functionality
+        function initializeFlashcards() {
+            const flashcard = document.getElementById('vocabFlashcard');
+            if (flashcard) {
+                flashcard.addEventListener('click', function() {
+                    this.classList.toggle('flipped');
+                });
+            }
+            
+            const prevCardBtn = document.getElementById('prevCard');
+            if (prevCardBtn) {
+                prevCardBtn.addEventListener('click', function() {
+                    vocabFlashcardIndex = (vocabFlashcardIndex - 1 + vocabFlashcards.length) % vocabFlashcards.length;
+                    updateFlashcard();
+                });
+            }
+            
+            const nextCardBtn = document.getElementById('nextCard');
+            if (nextCardBtn) {
+                nextCardBtn.addEventListener('click', function() {
+                    vocabFlashcardIndex = (vocabFlashcardIndex + 1) % vocabFlashcards.length;
+                    updateFlashcard();
+                });
+            }
+            
+            updateFlashcard();
+        }
+        
+        function updateFlashcard() {
+            const flashcard = document.getElementById('vocabFlashcard');
+            if (flashcard) {
+                const front = flashcard.querySelector('.flashcard-front h3');
+                const back = flashcard.querySelector('.flashcard-back p');
+                
+                if (front && back) {
+                    front.textContent = vocabFlashcards[vocabFlashcardIndex].front;
+                    back.textContent = vocabFlashcards[vocabFlashcardIndex].back;
+                    
+                    flashcard.classList.remove('flipped');
+                }
+            }
+        }
+        
+        // Memory game functionality
+        function initializeMemoryGame() {
+            memoryCards = document.querySelectorAll('.memory-card');
+            
+            memoryCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    if (!canFlip || this.classList.contains('flip') || this.classList.contains('matched')) {
+                        return;
+                    }
+                    
+                    this.classList.add('flip');
+                    flippedCards.push(this);
+                    
+                    if (flippedCards.length === 2) {
+                        canFlip = false;
+                        checkMemoryMatch();
+                    }
+                });
+            });
+            
+            const resetMemoryBtn = document.getElementById('resetMemory');
+            if (resetMemoryBtn) {
+                resetMemoryBtn.addEventListener('click', function() {
+                    resetMemoryGame();
+                });
+            }
+        }
+        
+        function checkMemoryMatch() {
+            const [card1, card2] = flippedCards;
+            const match = card1.getAttribute('data-word') === card2.getAttribute('data-word');
+            
+            if (match) {
+                card1.classList.add('matched');
+                card2.classList.add('matched');
+                matchedPairs++;
+                
+                if (matchedPairs === memoryCards.length / 2) {
+                    showNotification('Congratulations! You matched all pairs!', 'success');
+                    completedSections.memory = true;
+                    updateProgress();
+                }
+            } else {
+                setTimeout(() => {
+                    card1.classList.remove('flip');
+                    card2.classList.remove('flip');
+                }, 1000);
+            }
+            
+            setTimeout(() => {
+                flippedCards = [];
+                canFlip = true;
+            }, 1000);
+        }
+        
+        function resetMemoryGame() {
+            memoryCards.forEach(card => {
+                card.classList.remove('flip', 'matched');
+            });
+            flippedCards = [];
+            matchedPairs = 0;
+            canFlip = true;
+        }
+        
+        // Drawing functionality
+        function initializeDrawing() {
+            const canvas = document.getElementById('emblemCanvas');
+            const ctx = canvas.getContext('2d');
+            const pencilTool = document.getElementById('pencilTool');
+            const eraserTool = document.getElementById('eraserTool');
+            const colorPicker = document.getElementById('colorPicker');
+            const clearCanvas = document.getElementById('clearCanvas');
+            const saveEmblem = document.getElementById('saveEmblem');
+            
+            // Set canvas size
+            canvas.width = canvas.offsetWidth;
+            canvas.height = 400;
+            
+            // Drawing state
+            let isDrawing = false;
+            let currentTool = 'pencil';
+            let currentColor = '#1a237e';
+            
+            // Tool selection
+            pencilTool.addEventListener('click', function() {
+                currentTool = 'pencil';
+                pencilTool.classList.add('active');
+                eraserTool.classList.remove('active');
+            });
+            
+            eraserTool.addEventListener('click', function() {
+                currentTool = 'eraser';
+                eraserTool.classList.add('active');
+                pencilTool.classList.remove('active');
+            });
+            
+            colorPicker.addEventListener('change', function() {
+                currentColor = this.value;
+            });
+            
+            clearCanvas.addEventListener('click', function() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            });
+            
+            saveEmblem.addEventListener('click', function() {
+                const dataURL = canvas.toDataURL('image/png');
+                const link = document.createElement('a');
+                link.download = 'hero-emblem.png';
+                link.href = dataURL;
+                link.click();
+                showNotification('Emblem downloaded!', 'success');
+                completedSections.emblem = true;
+                updateProgress();
+            });
+            
+            // Drawing functions
+            function startDrawing(e) {
+                isDrawing = true;
+                draw(e);
+            }
+            
+            function draw(e) {
+                if (!isDrawing) return;
+                
+                const rect = canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                ctx.lineWidth = currentTool === 'eraser' ? 20 : 3;
+                ctx.lineCap = 'round';
+                
+                if (currentTool === 'eraser') {
+                    ctx.globalCompositeOperation = 'destination-out';
+                } else {
+                    ctx.globalCompositeOperation = 'source-over';
+                    ctx.strokeStyle = currentColor;
+                }
+                
+                ctx.lineTo(x, y);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+            }
+            
+            function stopDrawing() {
+                if (isDrawing) {
+                    isDrawing = false;
+                    ctx.beginPath();
+                }
+            }
+            
+            // Mouse events
+            canvas.addEventListener('mousedown', startDrawing);
+            canvas.addEventListener('mousemove', draw);
+            canvas.addEventListener('mouseup', stopDrawing);
+            canvas.addEventListener('mouseout', stopDrawing);
+            
+            // Touch events for mobile
+            canvas.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                const touch = e.touches[0];
+                const mouseEvent = new MouseEvent('mousedown', {
+                    clientX: touch.clientX,
+                    clientY: touch.clientY
+                });
+                canvas.dispatchEvent(mouseEvent);
+            });
+            
+            canvas.addEventListener('touchmove', function(e) {
+                e.preventDefault();
+                const touch = e.touches[0];
+                const mouseEvent = new MouseEvent('mousemove', {
+                    clientX: touch.clientX,
+                    clientY: touch.clientY
+                });
+                canvas.dispatchEvent(mouseEvent);
+            });
+            
+            canvas.addEventListener('touchend', function(e) {
+                e.preventDefault();
+                const mouseEvent = new MouseEvent('mouseup', {});
+                canvas.dispatchEvent(mouseEvent);
+            });
+        }
+        
+        // Audio recording functionality
+        function initializeAudioRecording() {
+            const recordBtn = document.getElementById('recordBtn');
+            const playBtn = document.getElementById('playBtn');
+            const deleteBtn = document.getElementById('deleteBtn');
+            const saveBtn = document.getElementById('saveBtn');
+            const audioTimer = document.getElementById('audioTimer');
+            const audioFeedback = document.getElementById('audioFeedback');
+            
+            let mediaRecorder;
+            let audioChunks = [];
+            let audioBlob;
+            let audioUrl;
+            let audio;
+            let startTime;
+            let timerInterval;
+            let maxRecordingTime = 120000; // 2 minutes in milliseconds
+            
+            // Check for browser support
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                audioFeedback.textContent = 'Audio recording is not supported in your browser.';
+                audioFeedback.className = 'feedback error';
+                audioFeedback.style.display = 'block';
+                return;
+            }
+            
+            recordBtn.addEventListener('click', function() {
+                if (!isRecording) {
+                    startRecording();
+                } else {
+                    stopRecording();
+                }
+            });
+            
+            playBtn.addEventListener('click', function() {
+                if (audio) {
+                    audio.play();
+                }
+            });
+            
+            deleteBtn.addEventListener('click', function() {
+                if (audio) {
+                    audio.pause();
+                    audio = null;
+                    audioUrl = null;
+                    audioBlob = null;
+                    playBtn.disabled = true;
+                    deleteBtn.disabled = true;
+                    saveBtn.disabled = true;
+                    audioTimer.textContent = '00:00';
+                    showNotification('Recording deleted', 'error');
+                }
+            });
+            
+            saveBtn.addEventListener('click', function() {
+                if (audioBlob) {
+                    const url = URL.createObjectURL(audioBlob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'hero-interview.mp3';
+                    a.click();
+                    showNotification('Interview downloaded!', 'success');
+                    completedSections.audio = true;
+                    updateProgress();
+                }
+            });
+            
+            async function startRecording() {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    mediaRecorder = new MediaRecorder(stream);
+                    audioChunks = [];
+                    
+                    mediaRecorder.ondataavailable = event => {
+                        audioChunks.push(event.data);
+                    };
+                    
+                    mediaRecorder.onstop = () => {
+                        audioBlob = new Blob(audioChunks, { type: 'audio/mp3' });
+                        audioUrl = URL.createObjectURL(audioBlob);
+                        audio = new Audio(audioUrl);
+                        
+                        playBtn.disabled = false;
+                        deleteBtn.disabled = false;
+                        saveBtn.disabled = false;
+                        
+                        showNotification('Recording saved!', 'success');
+                    };
+                    
+                    mediaRecorder.start();
+                    isRecording = true;
+                    recordBtn.classList.add('recording');
+                    recordBtn.innerHTML = '<i class="fas fa-stop"></i>';
+                    
+                    // Start timer
+                    startTime = Date.now();
+                    timerInterval = setInterval(updateTimer, 1000);
+                    
+                    // Set timeout to stop recording after max time
+                    setTimeout(() => {
+                        if (isRecording) {
+                            stopRecording();
+                            showNotification('Maximum recording time reached (2 minutes)', 'info');
+                        }
+                    }, maxRecordingTime);
+                    
+                } catch (err) {
+                    console.error('Error accessing microphone:', err);
+                    audioFeedback.textContent = 'Error accessing microphone. Please check permissions.';
+                    audioFeedback.className = 'feedback error';
+                    audioFeedback.style.display = 'block';
+                }
+            }
+            
+            function stopRecording() {
+                if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                    mediaRecorder.stop();
+                    mediaRecorder.stream.getTracks().forEach(track => track.stop());
+                    
+                    isRecording = false;
+                    recordBtn.classList.remove('recording');
+                    recordBtn.innerHTML = '<i class="fas fa-microphone"></i>';
+                    
+                    // Stop timer
+                    clearInterval(timerInterval);
+                }
+            }
+            
+            function updateTimer() {
+                const elapsed = Date.now() - startTime;
+                const minutes = Math.floor(elapsed / 60000);
+                const seconds = Math.floor((elapsed % 60000) / 1000);
+                audioTimer.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }
+        }
+        
+        // Modal verbs checking
+        function initializeModals() {
+            const checkModalsBtn = document.getElementById('checkModals');
+            if (checkModalsBtn) {
+                checkModalsBtn.addEventListener('click', function() {
+                    const questions = document.querySelectorAll('#grammar .question');
+                    let correct = 0;
+                    let total = questions.length;
+                    
+                    questions.forEach(question => {
+                        const selectedOption = question.querySelector('.option.selected');
+                        if (selectedOption && selectedOption.getAttribute('data-answer') === 'correct') {
+                            selectedOption.classList.add('correct');
+                            correct++;
+                        } else if (selectedOption) {
+                            selectedOption.classList.add('incorrect');
+                            // Show correct answer
+                            const correctOption = question.querySelector('.option[data-answer="correct"]');
+                            if (correctOption) {
+                                correctOption.classList.add('correct');
+                            }
+                        }
+                    });
+                    
+                    const feedback = document.getElementById('modalsFeedback');
+                    const correctAnswersDiv = document.getElementById('modalsCorrectAnswers');
+                    
+                    if (feedback) {
+                        feedback.style.display = 'block';
+                        
+                        if (correct === total) {
+                            feedback.className = 'feedback success';
+                            feedback.textContent = `Excellent! You got all ${correct} answers correct.`;
+                            completedSections.modals = true;
+                            showNotification('Great job! All modal verbs correct!', 'success');
+                        } else {
+                            feedback.className = 'feedback error';
+                            feedback.textContent = `You got ${correct} out of ${total} correct. Try again!`;
+                            // Show correct answers
+                            correctAnswersDiv.style.display = 'block';
+                        }
+                    }
+                    
+                    updateProgress();
+                });
+            }
+            
+            // Add click event to options
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove selected class from siblings
+                    const siblings = this.parentNode.querySelectorAll('.option');
+                    siblings.forEach(sibling => {
+                        sibling.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    updateProgress();
+                });
+            });
+        }
+        
+        // Functions for reading section
+        function initializeReading() {
+            // Reading comprehension
+            const checkReadingBtn = document.getElementById('checkReading');
+            if (checkReadingBtn) {
+                checkReadingBtn.addEventListener('click', function() {
+                    const answers = {
+                        'q1': 'librarian',
+                        'q2': 'transformed the library into a shelter',
+                        'q3': 'she was humble and didn\'t want recognition'
+                    };
+                    
+                    let correct = 0;
+                    let total = Object.keys(answers).length;
+                    
+                    for (const [id, answer] of Object.entries(answers)) {
+                        const input = document.getElementById(id);
+                        if (input) {
+                            const userAnswer = input.value.trim().toLowerCase();
+                            
+                            if (userAnswer.includes(answer.toLowerCase())) {
+                                input.classList.add('correct');
+                                correct++;
+                            } else {
+                                input.classList.add('incorrect');
+                            }
+                        }
+                    }
+                    
+                    const feedback = document.getElementById('readingFeedback');
+                    if (feedback) {
+                        feedback.style.display = 'block';
+                        
+                        if (correct === total) {
+                            feedback.className = 'feedback success';
+                            feedback.textContent = `Excellent! You got all ${correct} answers correct.`;
+                            completedSections.reading = true;
+                            showNotification('Great job! All reading comprehension correct!', 'success');
+                        } else {
+                            feedback.className = 'feedback error';
+                            feedback.textContent = `You got ${correct} out of ${total} correct. Try again!`;
+                        }
+                    }
+                    
+                    updateProgress();
+                });
+            }
+            
+            // Vocabulary in context
+            const checkVocabBtn = document.getElementById('checkVocabInContext');
+            if (checkVocabBtn) {
+                checkVocabBtn.addEventListener('click', function() {
+                    const answers = {
+                        'vocab1': 'devastated',
+                        'vocab2': 'compassionate',
+                        'vocab3': 'overwhelmed'
+                    };
+                    
+                    let correct = 0;
+                    let total = Object.keys(answers).length;
+                    
+                    for (const [id, answer] of Object.entries(answers)) {
+                        const input = document.getElementById(id);
+                        if (input) {
+                            const userAnswer = input.value.trim().toLowerCase();
+                            
+                            if (userAnswer === answer.toLowerCase()) {
+                                input.classList.add('correct');
+                                correct++;
+                            } else {
+                                input.classList.add('incorrect');
+                            }
+                        }
+                    }
+                    
+                    const feedback = document.getElementById('vocabContextFeedback');
+                    if (feedback) {
+                        feedback.style.display = 'block';
+                        
+                        if (correct === total) {
+                            feedback.className = 'feedback success';
+                            feedback.textContent = `Excellent! You got all ${correct} answers correct.`;
+                            completedSections.vocabContext = true;
+                            showNotification('Great job! All vocabulary correct!', 'success');
+                        } else {
+                            feedback.className = 'feedback error';
+                            feedback.textContent = `You got ${correct} out of ${total} correct. Try again!`;
+                        }
+                    }
+                    
+                    updateProgress();
+                });
+            }
+        }
+        
+        // Functions for grammar questions
+        function initializeQuestions() {
+            const checkQuestionsBtn = document.getElementById('checkQuestions');
+            if (checkQuestionsBtn) {
+                checkQuestionsBtn.addEventListener('click', function() {
+                    const questions = document.querySelectorAll('#grammar .question');
+                    let correct = 0;
+                    let total = questions.length;
+                    
+                    questions.forEach(question => {
+                        const input = question.querySelector('.text-input');
+                        const correctAnswer = input.getAttribute('data-answer');
+                        
+                        if (input && correctAnswer) {
+                            const userAnswer = input.value.trim().toLowerCase();
+                            const correctAnswerLower = correctAnswer.toLowerCase();
+                            
+                            // Check for key words in the answer
+                            const keyWords = correctAnswerLower.split(' ');
+                            const foundWords = keyWords.filter(word => userAnswer.includes(word));
+                            
+                            // If found at least 70% of key words, consider answer correct
+                            if (foundWords.length >= keyWords.length * 0.7) {
+                                input.classList.add('correct');
+                                correct++;
+                            } else {
+                                input.classList.add('incorrect');
+                            }
+                        }
+                    });
+                    
+                    const feedback = document.getElementById('questionsFeedback');
+                    const correctAnswersDiv = document.getElementById('questionsCorrectAnswers');
+                    
+                    if (feedback) {
+                        feedback.style.display = 'block';
+                        
+                        if (correct === total) {
+                            feedback.className = 'feedback success';
+                            feedback.textContent = `Excellent! You formed all ${correct} questions correctly.`;
+                            completedSections.questions = true;
+                            showNotification('Great job! All questions correct!', 'success');
+                        } else {
+                            feedback.className = 'feedback error';
+                            feedback.textContent = `You got ${correct} out of ${total} correct. Try again!`;
+                            // Show correct answers
+                            correctAnswersDiv.style.display = 'block';
+                        }
+                    }
+                    
+                    updateProgress();
+                });
+            }
+        }
+        
+        // Functions for Word Search
+        function initializeWordSearch() {
+            const words = ['BRAVE', 'HERO', 'COURAGE', 'SAVE', 'HELP', 'COMPASSION', 'DETERMINED', 'SACRIFICE'];
+            const gridSize = 12;
+            const grid = [];
+            
+            // Initialize grid
+            for (let i = 0; i < gridSize; i++) {
+                grid[i] = [];
+                for (let j = 0; j < gridSize; j++) {
+                    grid[i][j] = '';
+                }
+            }
+            
+            // Place words in grid (simplified version)
+            // In a real application, this would have a proper word placement algorithm
+            const wordSearchElement = document.getElementById('wordSearch');
+            wordSearchElement.innerHTML = '';
+            
+            // Create a simple grid with random letters
+            for (let i = 0; i < gridSize; i++) {
+                for (let j = 0; j < gridSize; j++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'word-search-cell';
+                    cell.textContent = String.fromCharCode(65 + Math.floor(Math.random() * 26));
+                    cell.dataset.row = i;
+                    cell.dataset.col = j;
+                    wordSearchElement.appendChild(cell);
+                }
+            }
+            
+            // Display word list
+            const wordListElement = document.getElementById('wordList');
+            wordListElement.innerHTML = '';
+            
+            words.forEach(word => {
+                const wordItem = document.createElement('div');
+                wordItem.className = 'word-item';
+                wordItem.textContent = word;
+                wordItem.dataset.word = word;
+                wordListElement.appendChild(wordItem);
+            });
+            
+            // Handle cell clicks
+            const cells = document.querySelectorAll('.word-search-cell');
+            let selectedCells = [];
+            let isSelecting = false;
+            
+            cells.forEach(cell => {
+                cell.addEventListener('mousedown', function() {
+                    isSelecting = true;
+                    toggleCellSelection(cell);
+                });
+                
+                cell.addEventListener('mouseover', function() {
+                    if (isSelecting) {
+                        toggleCellSelection(cell);
+                    }
+                });
+                
+                cell.addEventListener('mouseup', function() {
+                    isSelecting = false;
+                    checkSelectedWord();
+                });
+            });
+            
+            document.addEventListener('mouseup', function() {
+                isSelecting = false;
+            });
+            
+            function toggleCellSelection(cell) {
+                if (cell.classList.contains('found')) return;
+                
+                cell.classList.toggle('selected');
+                
+                if (cell.classList.contains('selected')) {
+                    selectedCells.push(cell);
+                } else {
+                    selectedCells = selectedCells.filter(c => c !== cell);
+                }
+            }
+            
+            function checkSelectedWord() {
+                if (selectedCells.length < 2) return;
+                
+                const selectedWord = selectedCells.map(c => c.textContent).join('');
+                const reversedWord = selectedCells.map(c => c.textContent).reverse().join('');
+                
+                words.forEach(word => {
+                    if (selectedWord === word || reversedWord === word) {
+                        // Word found
+                        selectedCells.forEach(c => {
+                            c.classList.add('found');
+                            c.classList.remove('selected');
+                        });
+                        
+                        const wordItem = document.querySelector(`.word-item[data-word="${word}"]`);
+                        if (wordItem) {
+                            wordItem.classList.add('found');
+                        }
+                        
+                        selectedCells = [];
+                        
+                        // Check if all words are found
+                        const foundWords = document.querySelectorAll('.word-item.found').length;
+                        if (foundWords === words.length) {
+                            showNotification('Congratulations! You found all words!', 'success');
+                            completedSections.wordSearch = true;
+                            updateProgress();
+                        }
+                    }
+                });
+            }
+            
+            // Reset button
+            const resetBtn = document.getElementById('resetWordSearch');
+            if (resetBtn) {
+                resetBtn.addEventListener('click', function() {
+                    cells.forEach(cell => {
+                        cell.classList.remove('selected', 'found');
+                    });
+                    
+                    document.querySelectorAll('.word-item').forEach(item => {
+                        item.classList.remove('found');
+                    });
+                    
+                    selectedCells = [];
+                });
+            }
+        }
+        
+        // Functions for word classification
+        function initializeWordClassification() {
+            const checkBtn = document.getElementById('checkClassification');
+            if (checkBtn) {
+                checkBtn.addEventListener('click', function() {
+                    const categories = {
+                        'emotions': ['devastated', 'horrified', 'overwhelmed'],
+                        'traits': ['determined', 'compassionate', 'brave'],
+                        'actions': ['rescue', 'protect', 'sacrifice']
+                    };
+                    
+                    let correct = 0;
+                    let total = 0;
+                    
+                    for (const [category, words] of Object.entries(categories)) {
+                        const dropZone = document.querySelector(`.drop-zone[data-category="${category}"]`);
+                        if (dropZone) {
+                            const items = dropZone.querySelectorAll('.matching-item');
+                            total += words.length;
+                            
+                            items.forEach(item => {
+                                if (words.includes(item.textContent)) {
+                                    item.style.borderColor = 'var(--success-color)';
+                                    correct++;
+                                } else {
+                                    item.style.borderColor = 'var(--danger)';
+                                }
+                            });
+                        }
+                    }
+                    
+                    const feedback = document.getElementById('classificationFeedback');
+                    if (feedback) {
+                        feedback.style.display = 'block';
+                        
+                        if (correct === total) {
+                            feedback.className = 'feedback success';
+                            feedback.textContent = `Excellent! You classified all ${correct} words correctly.`;
+                            completedSections.classification = true;
+                            showNotification('Great job! All words classified correctly!', 'success');
+                        } else {
+                            feedback.className = 'feedback error';
+                            feedback.textContent = `You got ${correct} out of ${total} correct. Try again!`;
+                        }
+                    }
+                    
+                    updateProgress();
+                });
+            }
+        }
+        
+        // AI-like checking for open-ended questions
+        function initializeAIChecking() {
+            // Sentence checking
+            const sentenceChecks = [
+                { id: 'sentence1', keywords: ['devastated', 'shocked', 'upset', 'sad', 'terrible'] },
+                { id: 'sentence2', keywords: ['determined', 'decided', 'persist', 'achieve', 'goal'] },
+                { id: 'sentence3', keywords: ['overwhelmed', 'cope', 'too much', 'stress', 'busy'] },
+                { id: 'reported1', keywords: ['said', 'would', 'help', 'anyone', 'need'] },
+                { id: 'reported2', keywords: ['asked', 'why', 'risk', 'life', 'had'] },
+                { id: 'heroDescription', keywords: ['ambitious', 'arrogant', 'determined', 'down-to-earth', 'easy-going', 'flexible', 'loyal', 'naive', 'open-minded', 'optimistic', 'passionate', 'pessimistic', 'self-centred', 'sensitive', 'stubborn', 'witty'] },
+                { id: 'emblemExplanation', keywords: ['symbol', 'represent', 'meaning', 'design', 'emblem'] },
+                { id: 'heroReflection', keywords: ['hero', 'qualities', 'brave', 'selfless', 'courage', 'compassion'] },
+                { id: 'heroDilemma', keywords: ['bully', 'intervene', 'report', 'teacher', 'afraid', 'help', 'support', 'courage'] }
+            ];
+            
+            sentenceChecks.forEach(check => {
+                const btn = document.getElementById(`check${check.id.charAt(0).toUpperCase() + check.id.slice(1)}`);
+                if (btn) {
+                    btn.addEventListener('click', function() {
+                        checkAnswer(check.id, check.keywords);
+                    });
+                }
+            });
+        }
+        
+        function checkAnswer(inputId, keywords) {
+            const input = document.getElementById(inputId);
+            const feedback = document.getElementById(`${inputId}Feedback`);
+            
+            if (!input || !feedback) return;
+            
+            const text = input.value.toLowerCase();
+            const foundKeywords = keywords.filter(keyword => text.includes(keyword));
+            
+            feedback.style.display = 'block';
+            
+            if (foundKeywords.length >= Math.max(1, keywords.length * 0.3)) {
+                feedback.className = 'feedback success';
+                feedback.textContent = 'Good job! Your answer includes relevant vocabulary.';
+                completedSections[inputId] = true;
+                showNotification('Great answer!', 'success');
+            } else {
+                feedback.className = 'feedback error';
+                feedback.textContent = 'Try to include more relevant vocabulary from this workbook.';
+            }
+            
+            updateProgress();
+        }
+        
+        // Notification system
+        function showNotification(message, type) {
+            const notification = document.getElementById('notification');
+            if (notification) {
+                notification.textContent = message;
+                notification.className = `notification ${type}`;
+                notification.classList.add('show');
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+        }
+    </script>
+</body>
+</html>
